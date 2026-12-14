@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build Your Life 2027</title>
+<meta name="description" content="Planner pessoal interativo para 2027 em português. Tem quadro dos sonhos, metas por área, planejamento semanal com hábitos, finanças do mês, calendário e área de estudos com pomodoro. Visual vinho e rosa, parecido com um planner de Notion.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f1f3fa;--card:#fff;--ink:#3a1219;--mute:#7d6068;--wine:#5b1a24;--rose:#a8687a;--butter:#f4eaa8;--teal:#5fb3c1;--line:#dfe3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1115;--card:#2a1a20;--ink:#f4e6ea;--mute:#b99ca5;--wine:#7a2634;--rose:#c58a9b;--butter:#6b6430;--teal:#2f6770;--line:#43292f}}
+:root[data-theme="dark"]{--bg:#1c1115;--card:#2a1a20;--ink:#f4e6ea;--mute:#b99ca5;--wine:#7a2634;--rose:#c58a9b;--butter:#6b6430;--teal:#2f6770;--line:#43292f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Nunito Sans",system-ui,sans-serif}
+header{background:var(--wine);color:#fff;text-align:center;padding:34px 16px 26px;max-width:1100px;margin:14px auto 0;border-radius:6px}
+header h1{font:600 clamp(28px,6vw,52px)/1.1 "Playfair Display",Georgia,serif;letter-spacing:.06em;margin:0}
+header p{font:italic 500 22px "Playfair Display",Georgia,serif;margin:6px 0 0;opacity:.9}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 14px 0;max-width:1100px;margin:auto}
+nav a{flex:none;padding:9px 16px;border-radius:12px 12px 0 0;color:#3a1219;text-decoration:none;font-weight:700;font-size:11px;text-transform:uppercase;background:var(--line)}nav a:nth-child(1){background:#f1c9d6}nav a:nth-child(2){background:#f4eaa8}nav a:nth-child(3){background:#bfe6c9}nav a:nth-child(4){background:#fff}nav a:nth-child(5){background:#bcd9f2}nav a:nth-child(6){background:#dcd0f0}nav a:nth-child(7){background:#f8d9c4}
+nav a.on{box-shadow:inset 0 -4px 0 var(--wine)}
+main{max-width:1100px;margin:auto;padding:14px}
+h2{font:600 26px "Playfair Display",Georgia,serif;margin:4px 0 12px}
+h3{margin:0 0 8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card.wine{border:0;background:var(--wine);color:#fff}.card.wine .rm,.card.wine .add{color:#fff}
+.card.butter{background:var(--butter);border:0}.card.teal{background:var(--teal);border:0}
+.row{display:flex;align-items:center;gap:8px;padding:5px 0}
+.row .t{flex:1}.row.done .t{text-decoration:line-through;opacity:.55}
+.ck{width:20px;height:20px;border:2px solid currentColor;border-radius:50%;background:none;flex:none;cursor:pointer;padding:0;color:inherit}
+.row.done .ck{background:currentColor;box-shadow:inset 0 0 0 3px var(--card)}
+.wine .row.done .ck{box-shadow:inset 0 0 0 3px var(--wine)}
+.rm{border:0;background:none;color:var(--mute);cursor:pointer;font-size:18px;padding:0 4px}
+input,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}
+.add{width:100%;margin-top:6px;border-style:dashed}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--rose)}
+.quote{font:italic 500 22px/1.3 "Playfair Display",Georgia,serif;color:var(--wine);text-align:center;display:flex;align-items:center;justify-content:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{min-height:110px;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;position:relative}
+.tile .rm{position:absolute;top:4px;right:4px}
+table{width:100%;border-collapse:collapse}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute)}td input{width:100%}
+.hb{width:22px;height:22px;border-radius:6px;border:2px solid var(--rose);background:none;cursor:pointer}.hb.on{background:var(--rose)}
+.scroll{overflow-x:auto}
+.pomo{background:linear-gradient(160deg,#6b4f8f,#2f4a7a);color:#fff;text-align:center}
+.pomo b{display:block;font:600 64px "Playfair Display",Georgia,serif}
+.pill{border:1px solid #fff8;background:none;color:#fff;border-radius:20px;padding:5px 12px;cursor:pointer;font:inherit}.pill.on{background:#fff;color:#2f4a7a}
+.go{background:#fff;color:#2f4a7a;border:0;border-radius:20px;padding:9px 30px;font-weight:700;cursor:pointer;margin-top:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;cursor:pointer;position:relative;font:inherit}
+.cal button.sel{background:var(--rose);color:#fff}.cal button.today{border:2px solid var(--wine)}
+.cal button.ev:after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--wine)}
+.cal span{font-size:12px;color:var(--mute)}.ban{border:1px solid var(--line);background:var(--card);border-radius:12px;text-align:center;font-weight:700;padding:12px;margin:0 0 14px;letter-spacing:.04em;text-transform:uppercase}.ban.blue{background:#bcd9f2;color:#1b2f45;border:0;text-align:left;padding-left:20px}.blk{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card)}.blk .hd{margin:0;padding:10px 14px;font-size:14px;text-transform:uppercase;background:var(--wine);color:#fff}.blk .bd{padding:8px 14px 12px}.blk.teal .hd{background:var(--teal)}.blk.butter .hd{background:#f1e7a0;color:#3a1219}.ck{border-width:1.5px}.tile:nth-child(3n){min-height:150px}.tile:nth-child(4n+2){min-height:130px}.mc{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px}.mc small{font-size:10px;color:var(--mute)}.mp{color:var(--ink);border-color:var(--rose)}.mp.on{background:var(--rose);color:#fff}.tile.im{min-height:190px}.tile .cap{background:#fffd;border-radius:8px;padding:2px 8px;align-self:flex-start}.tile .ph{position:absolute;bottom:6px;right:6px;width:30px;height:30px;border-radius:50%;background:#fffd;display:flex;align-items:center;justify-content:center;cursor:pointer}.tile .rm{background:#fffd;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:#3a1219;padding:0}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.nav button{border:0;background:var(--line);color:inherit;border-radius:10px;padding:6px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>BUILD YOUR LIFE</h1><p>2027</p></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+const o=(t,d)=>({t,d:!!d});
+const DEF={
+goals:{'Com Deus':['Ser mais próximo de Deus'],'Profissional':['Alcançar 100 mil de faturamento'],'Pessoal':['Pintar cabelo marrom','Estar sempre com as unhas feitas'],'Relacionamentos':['Ser mais amorosa','Ter mais paciência'],'Corpo e saúde':['Emagrecer 2kg','Correr 5km sem parar'],'Estudos':['Me formar na faculdade','Passar em todas as matérias'],'Finanças':['Juntar R$ 1.000 por mês','Pagar as contas em dia'],'Desafios':['Contratar faxina']},
+dreams:['Mais perto de Deus','Casa própria','Academia em dia','Devocional todo dia','Carro dos sonhos','Passaporte carimbado','Viagem com amigos','MacBook novo','Mesa posta com quem amo'],
+wgoals:['Estudar'],
+days:{Segunda:['Devocional','Treino diferente'],Terça:[],Quarta:['Trabalho'],Quinta:['Prova'],Sexta:[],Sábado:[],Domingo:[]},
+habits:['Devocional','Academia','Dieta','Trabalho','Ler um livro','Estudo'],
+hv:{},tasks:['Reunião 18h','Prova','Estudar prova'],
+fin:{start:'2500',end:'',pays:[{n:'Faculdade',m:'',d:'',v:''},{n:'Comida',m:'',d:'',v:''},{n:'Renda',m:'',d:'',v:''}]},
+ev:{},study:[{m:'',d:'',a:'Prova',s:'A fazer'}],books:[],
+pomo:{mode:0}};
+const L=a=>a.map(x=>typeof x==='string'?o(x):x);
+function init(){const s=JSON.parse(JSON.stringify(DEF));for(const k in s.goals)s.goals[k]=L(s.goals[k]);s.goals['Relacionamentos'][0].d=true;
+ s.dreams=L(s.dreams);s.wgoals=L(s.wgoals);for(const k in s.days)s.days[k]=L(s.days[k]);s.tasks=L(s.tasks);return s}
+let S;try{S=JSON.parse(localStorage.getItem('byl2027'))}catch(e){}if(!S||!S.goals)S=init();S.mood=S.mood||{};S.ag=S.ag||{};
+let full=0,REF=null,AS=null,tm=null,ready=false;const save=()=>{S.updated=Date.now();try{localStorage.setItem('byl2027',JSON.stringify(S));full=0}catch(e){full=1}push()};
+function shrink(f){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.72))};im.onerror=()=>r(null);im.src=fr.result};fr.onerror=()=>r(null);fr.readAsDataURL(f)})}
+async function addImgs(inp){const fs=[...inp.files],w=inp.dataset.img;for(const f of fs){const u=await shrink(f);if(!u)continue;if(w==='new')S.dreams.push({t:'',d:false,img:u});else S.dreams[+w].img=u}save();render()}
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=(p)=>p.split('.').reduce((a,k)=>a[k],S);
+const TABS=[['sonhos','Quadro dos sonhos + metas'],['semana','Plan semanal + hábitos'],['financas','Finanças'],['calendario','Calendário'],['estudos','Livros e estudos'],['humor','Humor'],['agenda','Agenda']];
+const tab=()=>TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'sonhos';
+const list=(p,ph,cls='')=>{const a=get(p);return a.map((x,i)=>`<div class="row ${x.d?'done':''}"><button class="ck" data-p="${p}" data-i="${i}" aria-label="Marcar"></button><span class="t">${e(x.t)}</span><button class="rm" data-p="${p}" data-i="${i}" aria-label="Remover">×</button></div>`).join('')+`<input class="add" data-add="${p}" placeholder="${ph}">`};
+function sonhos(){const tint=['#f4eaa8','#e9c3cf','#bfe3e6','#d8c9ea','#f6d5c0'];
+ let all=0,dn=0;for(const k in S.goals)S.goals[k].forEach(g=>{all++;dn+=g.d?1:0});const pc=all?Math.round(dn/all*100):0;
+ return `<div class="ban">Quadro dos sonhos ✨</div>${full?'<p style="color:#b3261e">Sem espaço para salvar tantas fotos. Remova algumas.</p>':''}<div class="tiles">${S.dreams.map((d,i)=>`<div class="tile ${d.img?'im':''}" style="${d.img?'background:url('+d.img+') center/cover':'background:'+tint[i%5]};color:#3a1219">${d.t?`<span class="cap">${e(d.t)}</span>`:'<span></span>'}<label class="ph" title="${d.img?'Trocar foto':'Adicionar foto'}">📷<input type="file" accept="image/*" data-img="${i}" hidden></label><button class="rm" data-p="dreams" data-i="${i}" aria-label="Remover">×</button></div>`).join('')}<div class="tile card"><input data-add="dreams" placeholder="Novo sonho, Enter"><label class="pill mp" style="cursor:pointer;text-align:center">📷 Adicionar fotos<input type="file" accept="image/*" multiple data-img="new" hidden></label></div></div>
+ <div class="ban" style="margin-top:26px">Metas 2027</div><p>${dn} de ${all} metas concluídas (${pc}%)</p><div class="bar"><i style="width:${pc}%"></i></div>
+ <div class="grid">${Object.keys(S.goals).map((k,i)=>`<div class="blk"><h3 class="hd">${e(k)}:</h3><div class="bd">${list('goals.'+k,'Nova meta')}</div></div>`).join('')}</div>`}
+function semana(){const hd=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+ return `<div class="ban">Planejamento semanal</div><div class="grid"><div class="blk butter"><h3 class="hd">Metas da semana ✏️</h3><div class="bd">${list('wgoals','Nova meta da semana')}</div></div>
+ <div class="card quote">A vida que não sai da sua cabeça está esperando sua fé virar atitude.</div>
+ <div class="card" style="border:2px solid var(--teal)"><h3>Lista de tarefas</h3>${list('tasks','Nova tarefa')}</div></div>
+ <div class="grid" style="margin-top:14px">${Object.keys(S.days).map(k=>`<div class="blk teal"><h3 class="hd">${k}:</h3><div class="bd">${list('days.'+k,'Adicionar uma tarefa')}</div></div>`).join('')}</div>
+ <div class="ban" style="margin-top:26px">Hábitos</div><div class="card scroll"><table><tr><th>Hábito</th>${hd.map(h=>`<th>${h}</th>`).join('')}<th></th></tr>${S.habits.map((h,i)=>`<tr><td>${e(h)}</td>${hd.map((_,j)=>`<td><button class="hb ${(S.hv[i]||[])[j]?'on':''}" data-h="${i}" data-j="${j}" aria-label="${e(h)} ${hd[j]}"></button></td>`).join('')}<td><button class="rm" data-hr="${i}" aria-label="Remover">×</button></td></tr>`).join('')}</table><input class="add" data-hadd placeholder="Novo hábito"></div>
+ <p style="color:var(--mute)">Do que adianta ter metas se não tem os hábitos que te fazem chegar até elas?</p>`}
+function financas(){const f=S.fin,tot=f.pays.reduce((a,p)=>a+(parseFloat(String(p.v).replace(',','.'))||0),0),fm=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ return `<div class="ban">Planejamento financeiro</div><div class="grid"><div class="card" style="background:#dff0c8;border:0;color:#2b3a1a"><h3>Início do mês</h3>R$ <input data-set="fin.start" value="${e(f.start)}" inputmode="decimal" style="width:130px"></div>
+ <div class="card" style="background:#cfe3f4;border:0;color:#1b2f45"><h3>Final do mês</h3>R$ <input data-set="fin.end" value="${e(f.end)}" inputmode="decimal" style="width:130px"></div>
+ <div class="card"><h3>Total de pagamentos</h3><b style="font-size:26px">${fm(tot)}</b></div></div>
+ <div class="ban" style="margin-top:22px">Pagamentos mensais</div><div class="card scroll"><table><tr><th>Pagamento</th><th>Método</th><th>Data</th><th>Valor (R$)</th><th></th></tr>${f.pays.map((p,i)=>`<tr><td><input data-set="fin.pays.${i}.n" value="${e(p.n)}"></td><td><select data-set="fin.pays.${i}.m">${['','Transferência bancária','Dinheiro','Cartão','Pix'].map(m=>`<option ${m===p.m?'selected':''}>${m}</option>`).join('')}</select></td><td><input type="date" data-set="fin.pays.${i}.d" value="${e(p.d)}"></td><td><input data-set="fin.pays.${i}.v" value="${e(p.v)}" inputmode="decimal"></td><td><button class="rm" data-fr="${i}" aria-label="Remover">×</button></td></tr>`).join('')}</table><button class="pill" style="color:var(--ink);border-color:var(--rose);margin-top:8px" data-fadd>+ Novo pagamento</button></div>`}
+let cd=new Date(),sel=null;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function calendario(){const y=cd.getFullYear(),m=cd.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),td=ymd(new Date());sel=sel||td;
+ let c=['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(first);
+ for(let d=1;d<=n;d++){const k=ymd(new Date(y,m,d));c+=`<button data-day="${k}" class="${k===sel?'sel':''} ${k===td?'today':''} ${(S.ev[k]||[]).length?'ev':''}">${d}</button>`}
+ const ev=(S.ev[sel]||[]);if(!S.ev[sel])S.ev[sel]=[];
+ return `<div class="ban">Calendário</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="card"><div class="nav"><button data-mv="-1" aria-label="Mês anterior">‹</button><b>${cd.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b><button data-mv="1" aria-label="Próximo mês">›</button></div><div class="cal">${c}</div></div>
+ <div class="card butter"><h3>${sel.split('-').reverse().join('/')}</h3>${list('ev.'+sel,'Novo compromisso')}</div></div>`}
+let T=null,left=1500;const MODES=[['pomodoro',1500],['pausa curta',300],['pausa longa',900]];
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function estudos(){const st=['A fazer','Fazendo','Feito'];
+ return `<div class="ban blue">Estudos:</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card pomo">${MODES.map((m,i)=>`<button class="pill ${S.pomo.mode===i?'on':''}" data-mode="${i}">${m[0]}</button>`).join(' ')}<b id="clk">${mmss(left)}</b><button class="go" data-go>${T?'pausar':'começar'}</button></div>
+ <div class="card scroll"><table><tr><th>Matéria</th><th>Data</th><th>Atividade</th><th>Status</th><th></th></tr>${S.study.map((r,i)=>`<tr><td><input data-set="study.${i}.m" value="${e(r.m)}"></td><td><input type="date" data-set="study.${i}.d" value="${e(r.d)}"></td><td><input data-set="study.${i}.a" value="${e(r.a)}"></td><td><select data-set="study.${i}.s">${st.map(x=>`<option ${x===r.s?'selected':''}>${x}</option>`).join('')}</select></td><td><button class="rm" data-sr="${i}" aria-label="Remover">×</button></td></tr>`).join('')}</table><button class="pill" style="color:var(--ink);border-color:var(--rose);margin-top:8px" data-sadd>+ Nova matéria</button></div></div>
+ <div class="ban blue" style="margin-top:22px">Livros:</div><div class="card">${list('books','Livro que quero ler')}</div>`}
+const MOODS=[['😄','Ótimo'],['🙂','Bem'],['😐','Mais ou menos'],['😔','Triste'],['😤','Estresse']];
+function humor(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),td=ymd(t),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),cur=S.mood[td],cnt=MOODS.map(()=>0);
+ let c=['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(first);
+ for(let d=1;d<=n;d++){const v=S.mood[ymd(new Date(y,m,d))];if(v!==undefined)cnt[v]++;c+=`<div class="mc"><small>${d}</small>${v!==undefined?MOODS[v][0]:''}</div>`}
+ return `<div class="ban">Humor do dia</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="card"><h3>Como você está hoje?</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${MOODS.map((x,i)=>`<button class="pill mp ${cur===i?'on':''}" data-mood="${i}">${x[0]} ${x[1]}</button>`).join('')}</div><p style="color:var(--mute)">${MOODS.map((x,i)=>cnt[i]?x[0]+' '+cnt[i]:'').filter(Boolean).join('   ')||'Nenhum registro neste mês ainda.'}</p></div><div class="card"><div class="nav"><b>${t.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b></div><div class="cal">${c}</div></div></div>`}
+let ad=ymd(new Date());
+function agenda(){const a=S.ag[ad]||[],dt=new Date(ad+'T12:00:00');
+ return `<div class="ban">Agenda</div><div class="card" style="max-width:640px;margin:auto"><div class="nav"><button data-agmv="-1" aria-label="Dia anterior">‹</button><b>${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</b><button data-agmv="1" aria-label="Próximo dia">›</button></div>${a.map((x,i)=>`<div class="row ${x.d?'done':''}"><b style="width:52px">${e(x.h)}</b><button class="ck" data-at="${i}" aria-label="Marcar"></button><span class="t">${e(x.t)}</span><button class="rm" data-ar="${i}" aria-label="Remover">×</button></div>`).join('')||'<p style="color:var(--mute)">Nada marcado para este dia. Adicione o primeiro compromisso abaixo.</p>'}<div style="display:flex;gap:6px;margin-top:10px"><input type="time" id="agh" value="09:00"><input id="agt" placeholder="Compromisso" style="flex:1"><button class="go" style="margin:0;background:var(--wine);color:#fff;padding:7px 14px" data-agadd>Adicionar</button></div></div>`}
+const V={sonhos,semana,financas,calendario,estudos,humor,agenda};
+function render(){const t=tab();document.getElementById('nav').innerHTML=TABS.map(x=>`<a href="#${x[0]}" class="${x[0]===t?'on':''}">${x[1]}</a>`).join('');document.getElementById('app').innerHTML=V[t]()}
+function tick(){left--;if(left<=0){clearInterval(T);T=null;left=0;render();return}const c=document.getElementById('clk');if(c)c.textContent=mmss(left)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;let ch=true;
+ if(d.p!==undefined&&b.classList.contains('ck')){const x=get(d.p)[d.i];x.d=!x.d}
+ else if(d.p!==undefined&&b.classList.contains('rm'))get(d.p).splice(d.i,1);
+ else if(d.h!==undefined){const a=S.hv[d.h]=S.hv[d.h]||[];a[d.j]=!a[d.j]}
+ else if(d.hr!==undefined){S.habits.splice(d.hr,1);delete S.hv[d.hr]}
+ else if(d.fr!==undefined)S.fin.pays.splice(d.fr,1);
+ else if(d.fadd!==undefined)S.fin.pays.push({n:'',m:'',d:'',v:''});
+ else if(d.sr!==undefined)S.study.splice(d.sr,1);
+ else if(d.sadd!==undefined)S.study.push({m:'',d:'',a:'',s:'A fazer'});
+ else if(d.day)sel=d.day;
+ else if(d.mv){cd=new Date(cd.getFullYear(),cd.getMonth()+ +d.mv,1);sel=null}
+ else if(d.mode!==undefined){clearInterval(T);T=null;S.pomo.mode=+d.mode;left=MODES[d.mode][1]}
+ else if(d.go!==undefined){if(T){clearInterval(T);T=null}else{if(!left)left=MODES[S.pomo.mode][1];T=setInterval(tick,1000)}}
+ else if(d.mood!==undefined)S.mood[ymd(new Date())]=+d.mood;
+ else if(d.agmv)ad=ymd(new Date(new Date(ad+'T12:00:00').getTime()+ +d.agmv*864e5));
+ else if(d.agadd!==undefined){const h=document.getElementById('agh').value||'09:00',t=document.getElementById('agt').value.trim();if(t){(S.ag[ad]=S.ag[ad]||[]).push({h,t,d:false});S.ag[ad].sort((x,y)=>x.h.localeCompare(y.h))}}
+ else if(d.at!==undefined){const x=S.ag[ad][d.at];x.d=!x.d}
+ else if(d.ar!==undefined)S.ag[ad].splice(d.ar,1);
+ else ch=false;
+ if(ch){save();render()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.img!==undefined){addImgs(t);return}if(!t.dataset.set)return;const k=t.dataset.set.split('.'),l=k.pop();k.reduce((a,x)=>a[x],S)[l]=t.value;save();if(t.dataset.set.startsWith('fin.pays')&&l==='v')render()});
+document.addEventListener('keydown',ev=>{const t=ev.target;if(ev.key!=='Enter'||!t.value||!t.value.trim())return;
+ if(t.dataset.add){get(t.dataset.add).push(o(t.value.trim()));}else if(t.dataset.hadd!==undefined)S.habits.push(t.value.trim());else return;save();render()});
+function push(){}
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
